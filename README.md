@@ -1,3 +1,16 @@
+feat/add-readme
+# STDE202 DevOps 1 — Web App Deployment
+
+Flask web app deployed behind Nginx reverse proxy, managed by systemd (webapp user), hardened with SSH key login and UFW (22/80/443), monitored via 5-min cron health script, and automated with scripts/setup.sh.
+
+## Setup (Ubuntu)
+Run: chmod +x scripts/setup.sh scripts/health_check.sh && sudo ./scripts/setup.sh
+
+## Endpoints
+- / : Landing page
+- /health : JSON health status (200 OK)
+- /api/info : Runtime metadata
+=======
 # STDE202 DevOps 1 — Web Application Deployment & Infrastructure Project
 
 Production-style Linux deployment of a Python Flask web application behind an **Nginx reverse proxy**, managed by **systemd** under a dedicated non-login service user (`webapp`), hardened with **SSH key-only authentication** and **UFW**, monitored via a timestamped shell health check script, and automated with an idempotent `setup.sh`.
@@ -106,3 +119,4 @@ sudo /opt/webapp/scripts/health_check.sh
 - [HTTP Request Flow](docs/http_request_flow.md)
 - [Troubleshooting Write-Up](docs/troubleshooting.md)
 - [Git Workflow Guide](docs/git_workflow.md)
+ main
