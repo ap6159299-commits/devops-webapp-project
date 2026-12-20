@@ -1,0 +1,18 @@
+[Unit]
+Description=STDE202 DevOps Flask App
+After=network.target
+
+[Service]
+Type=simple
+User=webapp
+Group=webapp
+WorkingDirectory=/opt/webapp/app
+EnvironmentFile=/etc/webapp/webapp.env
+ExecStart=/opt/webapp/venv/bin/gunicorn --workers 2 --bind ${APP_HOST}:${APP_PORT} app:app
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
