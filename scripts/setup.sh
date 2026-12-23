@@ -5,7 +5,7 @@ U="webapp"; A="/opt/webapp"; E="/etc/webapp"; L="/var/log/webapp"
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
-apt-get install -y python3 python3-venv python3-pip nginx ufw curl dnsutils
+apt-get install -y python3 python3-venv python3-pip nginx ufw curl dnsutils cron
 
 id "$U" &>/dev/null || useradd --system --no-create-home --shell /usr/sbin/nologin "$U"
 mkdir -p "$A/app" "$A/config" "$A/scripts" "$E" "$L"
@@ -28,7 +28,7 @@ systemctl daemon-reload && systemctl enable --now webapp.service && systemctl re
 cp "$ROOT/config/nginx/webapp.conf" /etc/nginx/sites-available/webapp
 ln -sf /etc/nginx/sites-available/webapp /etc/nginx/sites-enabled/webapp
 rm -f /etc/nginx/sites-enabled/default
-nginx -t && systemctl enable --now nginx && systemctl reload nginx
+nginx -t && systemctl enable --now nginx && systemctl reload-or-restart nginx
 
 ufw default deny incoming && ufw default allow outgoing
 ufw allow OpenSSH && ufw allow 80/tcp && ufw allow 443/tcp
